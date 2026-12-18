@@ -3,7 +3,6 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { ShopCallout } from "@/components/ShopCallout";
 import { buildPageMetadata } from "@/lib/seo";
 import nbc5Logo from "./assets/nbc5-logo.webp";
 import nbc5LogoDark from "./assets/nbc5-logo-dark.webp";
@@ -120,6 +119,10 @@ const pressLogos = [
 ];
 
 const form990 = [
+  {
+    year: "2025",
+    href: "https://cdn.hackclub.com/01a2809a-ee9e-7718-9bec-4b3f28aeabc9/990-2025.pdf",
+  },
   {
     year: "2024",
     href: "https://cdn.hackclub.com/019c4366-66a7-7b57-8103-5d7731c114d3/812908499_2024_202533219349309698_990.pdf",
@@ -352,10 +355,6 @@ export default async function PhilanthropyPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="philanthropy-shell philanthropy-section">
-        <ShopCallout campaign="philanthropy_page" />
-      </section>
-
       <section className="philanthropy-shell philanthropy-section philanthropy-section--light">
         <div className="philanthropy-section__header">
           <p className="philanthropy-kicker philanthropy-kicker--dark">{t("communityKicker")}</p>
@@ -528,7 +527,6 @@ export default async function PhilanthropyPage({ params }: Props) {
                 </a>
               ))}
             </div>
-            <p className="philanthropy-caption philanthropy-caption--dark">{t("form990Pending")}</p>
           </div>
 
           <div>
